@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Envelope with Ice Cream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .envelope {
+            position: relative;
+            width: 200px;
+            height: 120px;
+            margin: 50px auto;
+            background-color: #f8f9fa;
+            border-radius: 10px 10px 0 0;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #e9ecef;
+            clip-path: polygon(0 0, 100% 0, 100% 50%, 0% 50%);
+            transform-origin: center bottom;
+            transition: transform 0.5s ease;
+        }
+        .body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #f8f9fa;
+            border-radius: 0 0 10px 10px;
+        }
+        .contents {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-family: 'Arial', sans-serif;
+            color: #495057;
+            font-size: 1.5em;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .opened .flap {
+            transform: rotateX(180deg);
+        }
+        .opened .contents {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @media (max-width: 768px) {
+            .envelope {
+                width: 150px;
+                height: 90px;
+            }
+            .flap, .body {
+                height: 45px;
+            }
+            .contents {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-purple-200 min-h-screen flex flex-col items-center justify-center">
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-700">Touch the Envelope to Reveal Your Surprise!</h1>
+        <p class="text-lg text-gray-500 mt-2">A digital gift from the wisdom of gurus.</p>
+    </div>
+    <div class="envelope-container">
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="body"></div>
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/481093b3-2a6a-4fbe-8d81-647a0797cd2b.png" alt="An elegant sealed envelope with a golden flap and smooth paper texture, closed and untouched, embodying a traditional yet modern digital message carrier in soft beige and brown hues" class="absolute inset-0 w-full h-full object-contain rounded-lg" />
+        </div>
+        <div class="contents" id="contents">
+            <div class="bg-white rounded-2xl p-6 shadow-xl">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/835b17f6-48bc-408f-909a-d3c8399c93ee.png" alt="A single scoop of creamy vanilla ice cream on a classic waffle cone, topped with a swirl of strawberry sauce and a single fresh cherry, photographed in a bright summer setting with soft shadows and vibrant red and white colors" class="w-64 h-48 object-contain mx-auto mb-4 rounded-xl" />
+                <p class="text-2xl font-semibold text-indigo-600 mb-2"><strong>Guru Dakshina</strong></p>
+                <p class="text-gray-600">A sweet reward from the teachings of wisdom. Enjoy your delicious ice cream cone as a token of appreciation!</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const envelope = document.getElementById('envelope');
+        const contents = document.getElementById('contents');
+        let isOpened = false;
+
+        envelope.addEventListener('click', () => {
+            if (!isOpened) {
+                envelope.classList.add('opened');
+                contents.style.display = 'block';
+                isOpened = true;
+            }
+        });
+    </script>
+    <div class="mt-10 text-center text-sm text-gray-500">
+        <p>Created with love for interactive digital experiences.</p>
+    </div>
+</body>
+</html>
+</content>
+</create_file>
